@@ -1,0 +1,20 @@
+# Vercel
+.vercel
+
+# Environment / secrets — NEVER commit these
+.env
+.env.*
+*.local
+*.pem
+*.key
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Logs / deps (not needed for a static site; safe defaults)
+node_modules/
+npm-debug.log*
+*.log

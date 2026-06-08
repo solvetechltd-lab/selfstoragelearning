@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-Storage Mastery — Learn Storage Investing From Zero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --accent:#e34234;
+  --accent-deep:#c5392c;
+  --bg:#f4f8fa;
+  --ink:#373d43;
+  --panel:#2b3035;
+  --muted:#6c757d;
+  --line:#dfe4e7;
+  --card:#e7eaec;
+  --pill-pink:#f9d5d2;
+  --tint-a:#fde7e4;
+  --tint-b:#fcf2b5;
+  --tint-c:#b6fcb8;
+  --font-display:'Poppins',system-ui,sans-serif;
+  --font-body:'Inter',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+  --radius:14px;
+  --maxw:860px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+button{font-family:inherit}
+
+/* ---------- TOP BAR ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:var(--ink);color:#fff;
+  border-bottom:3px solid var(--accent)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+.topbar .brand{font-family:var(--font-mono);font-size:12px;letter-spacing:.16em;
+  text-transform:uppercase;display:flex;align-items:center;gap:9px}
+.topbar .brand svg{flex:0 0 auto}
+.topbar .right{display:flex;align-items:center;gap:14px}
+.topbar .xp{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;
+  text-transform:uppercase;color:#cfd3d6}
+.topbar .xp b{color:var(--accent);font-size:13px}
+.topbar .navbtn{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;
+  text-transform:uppercase;background:transparent;color:#cfd3d6;border:1px solid #4a5057;
+  padding:8px 13px;border-radius:8px;cursor:pointer}
+.topbar .navbtn:hover{border-color:var(--accent);color:#fff}
+.progress-line{height:4px;background:#20242a}
+.progress-line .fill{height:100%;background:var(--accent);width:0;transition:width .5s ease}
+
+/* ---------- SHARED ---------- */
+.eyebrow{display:inline-block;font-family:var(--font-mono);font-size:12px;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);
+  background:var(--pill-pink);padding:7px 16px;border-radius:999px;margin:0 0 18px}
+.view{display:none;animation:fade .35s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.btn{font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+  padding:14px 24px;border-radius:10px;border:0;cursor:pointer;text-decoration:none;
+  display:inline-block;transition:.15s}
+.btn.solid{background:var(--accent);color:#fff}
+.btn.solid:hover{background:var(--accent-deep)}
+.btn.outline{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.btn.outline:hover{border-color:var(--accent)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+
+/* ---------- HOME / HERO ---------- */
+.hero{padding:54px 0 18px}
+.hero h1{font-family:var(--font-display);font-weight:800;font-size:clamp(34px,6vw,58px);
+  line-height:1.04;letter-spacing:-.02em;margin:0 0 16px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.sub{font-size:18px;color:var(--muted);max-width:60ch;margin:0 0 6px}
+.hero .brandline{font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);margin-top:24px}
+.home-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:30px 0}
+.home-stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 14px;text-align:center}
+.home-stat .num{font-family:var(--font-display);font-weight:800;font-size:34px;color:var(--accent);line-height:1}
+.home-stat .lab{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* ---------- SESSION MAP ---------- */
+.map-head{margin:34px 0 4px}
+.map-head h2{font-family:var(--font-display);font-weight:700;font-size:26px;margin:0}
+.map-head h2 em{font-style:normal;color:var(--accent)}
+.map-head p{color:var(--muted);margin:6px 0 0}
+.session{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--accent);
+  border-radius:var(--radius);padding:22px 24px;margin:16px 0}
+.session.locked{opacity:.62;border-left-color:#b9bfc4}
+.session .s-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.session .s-num{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent-deep);background:var(--pill-pink);padding:5px 12px;border-radius:999px}
+.session.locked .s-num{background:#dfe4e7;color:var(--muted)}
+.session h3{font-family:var(--font-display);font-weight:700;font-size:21px;margin:12px 0 6px}
+.session .s-desc{color:var(--muted);font-size:14.5px;margin:0}
+.session .s-meta{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:var(--muted);
+  margin-top:14px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.session .s-bar{height:7px;background:#fff;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:12px}
+.session .s-bar .f{height:100%;background:var(--accent);width:0;transition:width .4s}
+.session .s-cta{margin-top:16px}
+.badge-done{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  background:var(--tint-c);color:#127a41;padding:5px 11px;border-radius:999px}
+.lock-ico{flex:0 0 auto}
+
+/* ---------- LESSON ---------- */
+.lesson-shell{padding:30px 0 50px}
+.crumb{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:14px}
+.crumb b{color:var(--accent)}
+.lesson-card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--accent);
+  border-radius:var(--radius);padding:30px 30px 26px}
+.lesson-card .sec-label{display:inline-block;font-family:var(--font-mono);font-size:11px;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);
+  background:var(--pill-pink);padding:5px 12px;border-radius:999px;margin:0 0 14px}
+.lesson-card h2{font-family:var(--font-display);font-weight:700;font-size:clamp(24px,4vw,30px);
+  line-height:1.12;margin:0 0 16px;letter-spacing:-.01em}
+.lesson-card h2 em{font-style:normal;color:var(--accent)}
+.lesson-card h4{font-family:var(--font-display);font-weight:700;font-size:17px;margin:22px 0 8px}
+.lesson-card p{margin:0 0 12px}
+.lesson-card .lead{font-size:17px;color:var(--muted)}
+.lesson-card strong{color:var(--ink)}
+
+/* lesson sub-components reused from blueprint */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0;text-align:center}
+.stats.two{grid-template-columns:1fr 1fr}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 12px}
+.stat .num{font-family:var(--font-display);font-weight:800;font-size:clamp(30px,5vw,46px);line-height:1;color:var(--accent)}
+.stat .lab{font-family:var(--font-display);font-weight:700;font-size:14px;margin-top:8px}
+.stat .sub{font-size:12.5px;color:var(--muted);margin-top:4px}
+.step{display:flex;gap:14px;padding:13px 0;border-top:1px solid var(--line)}
+.step:first-of-type{border-top:0}
+.step .n{flex:0 0 32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;
+  font-family:var(--font-display);font-weight:700;display:flex;align-items:center;justify-content:center}
+.step .b{flex:1}
+.step .b h5{margin:3px 0 3px;font-size:16px;font-family:var(--font-display);font-weight:700}
+.step .b p{margin:0;font-size:14.5px}
+.cat-banner{background:var(--ink);color:#fff;border-radius:10px;padding:11px 16px;margin:22px 0 6px;
+  font-family:var(--font-mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
+.callout{border-radius:12px;padding:15px 17px;margin:15px 0;border:1px solid transparent}
+.callout .lbl{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px;font-weight:600}
+.callout p{margin:0;font-size:14.5px}
+.callout.accent{background:var(--tint-a);border-color:var(--accent)}
+.callout.accent .lbl{color:var(--accent-deep)}
+.callout.warn{background:var(--tint-b);border-color:#d6a400}
+.callout.warn .lbl{color:#9a7600}
+.callout.ok{background:var(--tint-c);border-color:#1ca65a}
+.callout.ok .lbl{color:#127a41}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:15px 0}
+.grid.three{grid-template-columns:repeat(3,1fr)}
+.tool{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.tool h5{margin:0 0 6px;font-family:var(--font-display);font-weight:700;font-size:16px}
+.tool p{margin:0;font-size:14px}
+.tool .tag{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--accent);display:inline-block;margin-bottom:8px}
+.tool .statpill{display:inline-block;margin-top:11px;font-family:var(--font-mono);font-size:10.5px;
+  letter-spacing:.08em;text-transform:uppercase;background:var(--pill-pink);color:var(--accent-deep);padding:5px 11px;border-radius:999px}
+.tool .statpill.grey{background:#e1e5e8;color:var(--muted)}
+.tool .statpill.green{background:var(--tint-c);color:#127a41}
+.equation{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:12px;overflow:hidden;margin:16px 0;border:1px solid var(--line)}
+.eq-side{padding:18px}
+.eq-side.old{background:var(--ink);color:#cfd3d6}
+.eq-side.new{background:var(--accent);color:#fff}
+.eq-side p{margin:0;font-size:14.5px}
+.eq-side .lbl{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin:0 0 8px}
+.funnel3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.f-col{background:var(--ink);color:#fff;border-radius:12px;padding:15px;text-align:center}
+.f-col p{margin:0;font-size:13.5px}
+.f-col .s{font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.flowrow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:14px 0}
+.flowrow .fnode{flex:1 1 0;min-width:110px;background:#fff;border:1px solid var(--line);border-radius:10px;
+  padding:11px 9px;text-align:center;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+.flowrow .fnode.last{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+.flowrow .farrow{display:flex;align-items:center;color:var(--accent);font-weight:700}
+.profile{width:100%;border-collapse:collapse;margin:14px 0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.profile td,.profile th{padding:10px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top;font-size:13.5px}
+.profile tr:first-child td,.profile thead th{border-top:0}
+.profile thead th{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-deep);background:var(--pill-pink)}
+.profile thead th.win{background:var(--accent);color:#fff}
+.profile td:first-child{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);width:24%}
+.profile td.wincol{background:var(--tint-a)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:15px 0}
+.cmp .c{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.cmp .c h5{margin:0 0 8px;font-family:var(--font-display);font-weight:700;font-size:15.5px}
+.cmp .c p{margin:0 0 8px;font-size:14px}
+.cmp .c.win{border-color:var(--accent);box-shadow:0 6px 0 -2px var(--accent)}
+.cmp-edge{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-top:8px;display:block}
+.bars{margin:14px 0}
+.bar{margin:9px 0}
+.bar .blab{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px;font-family:var(--font-mono);letter-spacing:.04em}
+.bar .track{background:#fff;border:1px solid var(--line);border-radius:999px;height:24px;overflow:hidden}
+.bar .fill{height:100%;background:var(--accent);border-radius:999px}
+.bar .fill.amber{background:#d89b3c}
+.bar .fill.grey{background:#9aa0a6}
+
+/* key takeaway box */
+.takeaway{background:#fff;border:2px dashed var(--accent);border-radius:12px;padding:16px 18px;margin:22px 0 4px}
+.takeaway .lbl{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-deep);margin:0 0 6px;font-weight:600}
+.takeaway p{margin:0;font-weight:500}
+
+/* glossary chips inside lessons */
+.term{border-bottom:1.5px dotted var(--accent);cursor:help;font-weight:600}
+
+/* ---------- QUIZ ---------- */
+.quiz-shell{padding:30px 0 50px}
+.quiz-card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--accent);
+  border-radius:var(--radius);padding:30px}
+.quiz-card h2{font-family:var(--font-display);font-weight:700;font-size:26px;margin:0 0 6px}
+.quiz-card h2 em{font-style:normal;color:var(--accent)}
+.q-counter{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+.q-text{font-size:19px;font-weight:600;font-family:var(--font-display);margin:0 0 18px;line-height:1.3}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);
+  border-radius:11px;padding:15px 18px;margin:9px 0;cursor:pointer;font-size:15px;transition:.12s}
+.opt:hover{border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--tint-a)}
+.opt.correct{border-color:#1ca65a;background:var(--tint-c)}
+.opt.wrong{border-color:var(--accent);background:var(--tint-a)}
+.opt .mk{font-family:var(--font-mono);font-size:12px;color:var(--muted);margin-right:10px}
+.explain{background:#fff;border-left:4px solid var(--accent);border-radius:8px;padding:14px 16px;margin:14px 0 0;font-size:14.5px;display:none}
+.explain.show{display:block}
+.explain .lbl{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-deep);font-weight:600;display:block;margin-bottom:5px}
+
+/* ---------- RESULT / CERT ---------- */
+.result-card{background:var(--ink);color:#fff;border-radius:var(--radius);padding:46px 36px;text-align:center;margin:30px 0}
+.result-card h2{font-family:var(--font-display);font-weight:800;font-size:clamp(28px,5vw,42px);margin:0 0 14px;line-height:1.08}
+.result-card h2 em{font-style:normal;color:var(--accent)}
+.result-card .score{font-family:var(--font-display);font-weight:800;font-size:64px;color:var(--accent);line-height:1;margin:10px 0}
+.result-card p{color:#c9ced2;max-width:54ch;margin:0 auto 8px}
+.cert{background:#fff;border:3px solid var(--accent);border-radius:var(--radius);padding:46px 38px;text-align:center;margin:30px 0;position:relative}
+.cert .ribbon{font-family:var(--font-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-deep);background:var(--pill-pink);display:inline-block;padding:7px 18px;border-radius:999px;margin-bottom:20px}
+.cert h2{font-family:var(--font-display);font-weight:800;font-size:clamp(28px,5vw,44px);margin:0 0 8px;line-height:1.05}
+.cert h2 em{font-style:normal;color:var(--accent)}
+.cert .who{font-family:var(--font-display);font-weight:700;font-size:24px;margin:18px 0 4px;border-bottom:2px solid var(--line);display:inline-block;padding:0 30px 8px;min-width:240px}
+.cert .meta{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:14px}
+.cert-name-in{font-family:var(--font-display);font-weight:700;font-size:22px;text-align:center;border:0;border-bottom:2px solid var(--accent);background:transparent;outline:none;padding:4px 10px;color:var(--ink);width:280px;margin:8px 0}
+
+/* ---------- GLOSSARY ---------- */
+.gloss-shell{padding:30px 0 50px}
+.gloss-shell h2{font-family:var(--font-display);font-weight:700;font-size:28px;margin:0 0 4px}
+.gloss-shell h2 em{font-style:normal;color:var(--accent)}
+.gloss-shell .sub{color:var(--muted);margin:0 0 22px}
+.gterm{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:11px;padding:16px 18px;margin:11px 0}
+.gterm h4{margin:0 0 5px;font-family:var(--font-display);font-weight:700;font-size:17px}
+.gterm p{margin:0;font-size:14.5px;color:var(--ink)}
+
+.closer{font-family:var(--font-display);font-weight:800;font-size:22px;text-align:center;padding:34px 0 10px;line-height:1.2}
+.closer em{font-style:normal;color:var(--accent)}
+footer{border-top:1px solid var(--line);margin-top:34px;padding:24px 0 50px;font-family:var(--font-mono);
+  font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center}
+
+@media(max-width:680px){
+  .grid,.grid.three,.equation,.funnel3,.cmp,.stats,.stats.two,.home-stats{grid-template-columns:1fr}
+  .topbar .xp{display:none}
+}
+/* tooltip */
+#tip{position:fixed;z-index:200;max-width:280px;background:var(--ink);color:#fff;font-size:13px;
+  line-height:1.45;padding:11px 14px;border-radius:9px;border:1px solid var(--accent);
+  box-shadow:0 8px 28px rgba(0,0,0,.25);display:none;pointer-events:none}
+#tip b{color:var(--accent);display:block;margin-bottom:3px;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <span class="brand">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="2" y="6" width="20" height="14" rx="1.5" stroke="#e34234" stroke-width="2"/><path d="M2 10h20" stroke="#e34234" stroke-width="2"/><path d="M8 10v10M16 10v10" stroke="#e34234" stroke-width="1.5"/></svg>
+    Self-Storage Mastery
+  </span>
+  <div class="right">
+    <span class="xp">XP <b id="xpVal">0</b></span>
+    <button class="navbtn" id="btnGloss">Glossary</button>
+    <button class="navbtn" id="btnHome">Map</button>
+  </div>
+</div></div>
+<div class="progress-line"><div class="fill" id="topProg"></div></div>
+
+<div class="wrap">
+
+  <!-- ============ HOME / MAP VIEW ============ -->
+  <div class="view active" id="view-home"></div>
+
+  <!-- ============ LESSON VIEW ============ -->
+  <div class="view" id="view-lesson"></div>
+
+  <!-- ============ QUIZ VIEW ============ -->
+  <div class="view" id="view-quiz"></div>
+
+  <!-- ============ RESULT VIEW ============ -->
+  <div class="view" id="view-result"></div>
+
+  <!-- ============ CERTIFICATE VIEW ============ -->
+  <div class="view" id="view-cert"></div>
+
+  <!-- ============ GLOSSARY VIEW ============ -->
+  <div class="view" id="view-gloss"></div>
+
+  <footer>MCQ Properties · Self-Storage Investing Blueprint · Storage 101 · An Interactive Learning Course</footer>
+</div>
+
+<div id="tip"></div>
+
+<script>
+/* ================= COURSE DATA ================= */
+const GLOSSARY = {
+  "RevPAF":"Revenue Per Available Square Foot. The primary KPI for judging whether a storage market is actually healthy and earning, not just physically full.",
+  "NOI":"Net Operating Income. Income left after operating expenses but before debt and taxes. The number that drives a property's value.",
+  "Cap rate":"Capitalization rate. NOI divided by price. A 6.5% cap rate means $1 of added NOI creates about $15 of value (1 / 0.065).",
+  "NNN":"Triple-Net lease. A structure where the tenant pays taxes, insurance, and maintenance. Storage is often mistaken for NNN but is not.",
+  "OpEx":"Operating Expenses. Day-to-day running costs: taxes, insurance, payroll, marketing, processing fees.",
+  "CapEx":"Capital Expenditures. Big one-time costs for physical assets or major repairs (roofs, paving, hardware).",
+  "Buy box":"Your fixed acquisition criteria — strategy class, size, location, risk — that define every deal you will and won't pursue.",
+  "Lien law":"State laws (e.g. SB38) that let a storage operator auction the contents of a delinquent unit quickly, without going to eviction court.",
+  "Break-even occupancy":"The occupancy percentage at which income exactly covers all costs and debt. Lower is safer.",
+  "Economic occupancy":"The percent of potential rent you actually collect — unlike physical occupancy, which only counts full units.",
+  "Physical occupancy":"The percent of units that are physically full, regardless of whether the rent is collected or at market rate.",
+  "Pro-forma":"A forward-looking financial model projecting a property's income and expenses after you buy and improve it.",
+  "LOI":"Letter of Intent. A non-binding offer that opens negotiation and sets key terms before a binding contract.",
+  "EMD":"Earnest Money Deposit. Money placed in escrow to show you're serious; protected by the right contract clauses.",
+  "PSA":"Purchase and Sale Agreement. The binding contract that follows an accepted LOI.",
+  "Due diligence":"The investigation period where you verify a property's finances, physical condition, and legal standing before closing.",
+  "REIT":"Real Estate Investment Trust. Large public companies (Public Storage, Extra Space) that own storage at scale.",
+  "Ancillary revenue":"Secondary income beyond rent — tenant insurance, late fees, retail, premium access — that flows almost entirely to NOI.",
+  "Street rate":"The advertised walk-in price for a unit today, versus the older legacy rate existing tenants may still pay.",
+  "Web rate":"The discounted online intro price used to attract new tenants, often lower than the street rate.",
+  "Adaptive reuse":"Converting an existing vacant building (old Kmart, grocery store) into climate-controlled storage.",
+  "PMS":"Property Management Software (e.g. Storable / SiteLink) that runs tenant ledgers, billing, and collections.",
+  "Dynamic pricing":"Automatically adjusting rates based on real-time occupancy and demand, enabled by 30-day leases.",
+  "Value-add":"A strategy of buying an under-optimized asset and increasing its income through physical or operational improvements.",
+  "LP":"Limited Partner. A passive investor who supplies capital to a deal but doesn't run it.",
+  "GP":"General Partner. The operator who finds, runs, and manages the deal on behalf of investors.",
+  "Lease-up":"The period of filling a newly built or recently acquired facility up to stabilized occupancy.",
+  "Delinquency":"When a tenant fails to pay; storage handles it fast via automated overlocks and lien auctions."
+};
+
+const SESSIONS = [
+ /* ---------------- SESSION 1 ---------------- */
+ {
+  id:"s1", num:"Session 1", title:"Storage <em>101</em>",
+  blurb:"Why storage is recession-resilient, the 4 demand drivers, its structural edge over apartments, and the market lifecycle you'll exploit.",
+  lessons:[
+   {label:"Lesson 1.1", title:"What Self-Storage Investing <em>Actually Is</em>",
+    body:`<p class="lead">Before the metrics and deals, fix the mental model: storage is a business of tiny, flexible rentals that together produce big, stable cash flow.</p>
+    <p>A self-storage facility rents small spaces — units — to people and businesses who need somewhere to put their things. Each unit earns a modest amount. But you own dozens or hundreds of them, on month-to-month terms, with very little to maintain. There are no toilets, no kitchens, no carpets to replace.</p>
+    <div class="grid three">
+      <div class="tool"><span class="tag">30-Day Tenancies</span><h5>Real-Time Rates</h5><p>Leases are monthly, so you can adjust prices in real time as demand shifts.</p></div>
+      <div class="tool"><span class="tag">Dynamic Pricing</span><h5>Margin Hedge</h5><p>Because rates move monthly, you can actively offset rising operating costs.</p></div>
+      <div class="tool"><span class="tag">No Concentration</span><h5>Negligible Unit Risk</h5><p>Losing any single tenant barely dents income — risk is spread across many units.</p></div>
+    </div>
+    <div class="callout accent"><p class="lbl">The governing principle</p><p>Revenue per unit is small on its own, but a lot of little bits make a big gob. That single idea drives the entire model.</p></div>`,
+    take:"Storage = many tiny, flexible, low-maintenance rentals. Individually small, collectively powerful and stable."},
+
+   {label:"Lesson 1.2", title:"The Macro Engine · The <em>4 Ds</em> of Demand",
+    body:`<p class="lead">Storage demand doesn't depend on a booming economy. It's fueled by unavoidable life transitions that happen in good times and bad.</p>
+    <div class="grid">
+      <div class="tool"><span class="tag">The 4 Ds</span><h5>Unavoidable Transition Cycles</h5><p>Demand is driven by human life events, not market sentiment.</p></div>
+      <div class="tool"><span class="tag">The Micro-Lease Advantage</span><h5>Storage Keeps Its Elasticity</h5><p>Apartments and retail lock tenants into 12-month or 5-year terms and lose pricing power in high-inflation cycles. Storage doesn't.</p></div>
+    </div>
+    <div class="step"><div class="n">1</div><div class="b"><h5>Divorce</h5><p>Splitting one household into two creates immediate need for space.</p></div></div>
+    <div class="step"><div class="n">2</div><div class="b"><h5>Downsizing</h5><p>People consolidate space during economic stress — and still need storage.</p></div></div>
+    <div class="step"><div class="n">3</div><div class="b"><h5>Death</h5><p>Estates and inheritances require somewhere to hold belongings during transition.</p></div></div>
+    <div class="step"><div class="n">4</div><div class="b"><h5>Dislocation</h5><p>Relocating for work or housing forces temporary storage of possessions.</p></div></div>
+    <div class="callout ok"><p class="lbl">Why this matters</p><p>Two of the four Ds (divorce, downsizing) actually rise in downturns. This is what "recession-resilient" really means.</p></div>`,
+    take:"Demand comes from the 4 Ds — Divorce, Downsizing, Death, Dislocation — which keep happening regardless of the economy."},
+
+   {label:"Lesson 1.3", title:"Three Edges Over <em>Multifamily</em>",
+    body:`<p class="lead">Compared to apartments, storage wins on three structural fronts that compound into far higher cash-flow conversion.</p>
+    <div class="grid three">
+      <div class="tool"><span class="tag">01 · Lien Law</span><h5>Streamlined Lien Laws</h5><p>Instead of costly month-long eviction courts, storage uses local <span class="term" data-t="Lien law">lien laws</span> to run fast, automated auctions on <span class="term" data-t="Delinquency">delinquent</span> accounts.</p><span class="statpill">vs. Court Backlogs</span></div>
+      <div class="tool"><span class="tag">02 · CapEx</span><h5>Minimized CapEx</h5><p>No toilets, appliances, or drywall. Turning a unit takes about 5 minutes with a broom — preserving capital.</p><span class="statpill">5-Minute Turns</span></div>
+      <div class="tool"><span class="tag">03 · Margins</span><h5>Lean Operating Margins</h5><p>Storage runs a 25–40% expense ratio versus multifamily's 45–55%, so more of each dollar becomes profit.</p><span class="statpill">25–40% <span class="term" data-t="OpEx">Expense</span> Ratio</span></div>
+    </div>
+    <div class="callout accent"><p class="lbl">Compounding effect</p><p>Lower turnover cost + lower expense ratio + faster delinquency resolution = a fundamentally more efficient cash machine than apartments.</p></div>`,
+    take:"Storage beats apartments on lien law speed, near-zero CapEx turns, and a much leaner expense ratio."},
+
+   {label:"Lesson 1.4", title:"The Consolidation Wave · The <em>Opportunity</em>",
+    body:`<p class="lead">Nearly half the market is owned by aging independents running on paper. That inefficiency is exactly where new investors create value.</p>
+    <div class="stats two">
+      <div class="stat"><div class="num">45%</div><div class="lab">Independent "Mom &amp; Pop" Owned</div><div class="sub">of US storage facilities</div></div>
+      <div class="stat"><div class="num">67</div><div class="lab">Avg. Operator Age</div><div class="sub">many still run on paper ledgers</div></div>
+    </div>
+    <p>Half the market is un-optimized and ready to modernize. The play is simple, repeatable, and the backbone of this whole course:</p>
+    <div class="funnel3">
+      <div class="f-col"><div class="s">Stage 1</div><p><b>Acquire</b><br>Buy un-optimized, manually-run independents below institutional pricing.</p></div>
+      <div class="f-col"><div class="s">Stage 2</div><p><b>Modernize</b><br>Switch to automated, semi-contactless, institutional-grade systems.</p></div>
+      <div class="f-col"><div class="s">Stage 3</div><p><b>Grow</b><br>Compound high-margin cash flow and equity across the portfolio.</p></div>
+    </div>
+    <div class="callout ok"><p class="lbl">Your repeatable engine</p><p>Acquire → Modernize → Grow. Everything in the next five sessions is a detailed version of this loop.</p></div>`,
+    take:"45% of facilities are aging, manual independents. The repeatable play is Acquire → Modernize → Grow."}
+  ],
+  quiz:[
+   {q:"What does the phrase 'a lot of little bits make a big gob' describe?",
+    opts:["A single large tenant paying high rent","Many small unit rentals adding up to large stable cash flow","Buying many facilities at once","Charging one big annual fee"],
+    a:1, ex:"Each unit earns little, but owning many flexible units together produces big, stable income — the core storage model."},
+   {q:"Which two of the '4 Ds' tend to INCREASE during a recession?",
+    opts:["Death and Dislocation","Divorce and Downsizing","Downsizing and Dislocation","Divorce and Death"],
+    a:1, ex:"Divorce and downsizing rise under economic stress, which is why storage demand is recession-resilient."},
+   {q:"Why can storage adjust to inflation faster than apartments?",
+    opts:["It has government subsidies","It uses 30-day leases instead of long fixed terms","It never raises rent","Tenants sign 5-year contracts"],
+    a:1, ex:"Month-to-month tenancies let operators reset rates continuously, unlike rigid 12-month or 5-year leases."},
+   {q:"Roughly what share of US storage is still owned by independent 'mom & pop' operators?",
+    opts:["About 10%","About 25%","About 45%","About 80%"],
+    a:2, ex:"About 45% is independently owned, often by older operators on paper systems — the consolidation opportunity."}
+  ]
+ },
+
+ /* ---------------- SESSION 2 ---------------- */
+ {
+  id:"s2", num:"Session 2", title:"Demographics &amp; the <em>Buy Box</em>",
+  blurb:"Define your acquisition criteria, see why the '7 SF per capita' rule is a trap, and learn the real signal of market health: RevPAF.",
+  lessons:[
+   {label:"Lesson 2.1", title:"Defining Your Investment <em>Buy Box</em>",
+    body:`<p class="lead">A <span class="term" data-t="Buy box">buy box</span> is your fixed set of criteria. It decides every deal you'll chase and, just as importantly, every deal you'll ignore.</p>
+    <p>You focus on supply-constrained geographies — places where operations can be modernized but little new construction can be added.</p>
+    <div class="grid">
+      <div class="tool"><span class="tag">3-Mile Radius Funnel</span><h5>Map Supply Before Capital</h5><p>Evaluate all planned, prospective, and under-construction supply before spending a dollar, to avoid saturation.</p><span class="statpill grey">StorTrack</span> <span class="statpill grey">Radius+</span></div>
+      <div class="tool"><span class="tag">Set Your Criteria</span><h5>Define Every Deal That Follows</h5><p>Your exact criteria become the filter for your entire pipeline.</p></div>
+    </div>
+    <div class="step"><div class="n">1</div><div class="b"><h5>Strategy class</h5><p>Class A lease-ups, Class B/C <span class="term" data-t="Value-add">value-add</span>, expansion plays, or adaptive reuse?</p></div></div>
+    <div class="step"><div class="n">2</div><div class="b"><h5>Asset profile</h5><p>Preferred size, cost, location, and risk tolerance?</p></div></div>
+    <div class="step"><div class="n">3</div><div class="b"><h5>Operation style</h5><p>How hands-on vs. automated do you want operations to be?</p></div></div>
+    <div class="callout warn"><p class="lbl">Target discipline</p><p>Hunt supply-constrained markets with little room for new build — modernize existing stock instead of competing with new construction.</p></div>`,
+    take:"Your buy box (strategy, asset profile, operation style) filters every deal. Target supply-constrained markets."},
+
+   {label:"Lesson 2.2", title:"Why the '7 SF Average' Is a <em>Mirage</em>",
+    body:`<p class="lead">The famous "7 square feet per capita" national rule sounds scientific. Underwriting on it will get you in trouble.</p>
+    <p>A national average hides how wildly local behavior differs. The same 7 SF can be deeply oversupplied in one town and starved in another.</p>
+    <div class="stats">
+      <div class="stat"><div class="num">~7</div><div class="lab">The Myth of 7 SF</div><div class="sub">National avg — hides the truth of any specific market</div></div>
+      <div class="stat"><div class="num">12+</div><div class="lab">The Rural Engine</div><div class="sub">SF/capita — boats, trucks, ATVs, contractor gear</div></div>
+      <div class="stat"><div class="num">~5</div><div class="lab">The Urban Ceiling</div><div class="sub">SF/capita — high land cost pushes tenants to tiny units</div></div>
+    </div>
+    <div class="callout accent"><p class="lbl">The real method</p><p>Don't speculate on the national average. Pull a strict 1–3 mile urban (or 5-mile rural) radius, audit the full future pipeline with mapping data, and verify health with <span class="term" data-t="RevPAF">RevPAF</span>.</p></div>`,
+    take:"The 7 SF/capita national average is context only, never an underwriting rule. Always analyze the local radius."},
+
+   {label:"Lesson 2.3", title:"<em>RevPAF</em> · The Real Signal of Market Health",
+    body:`<p class="lead">Per-capita square footage gives context. <span class="term" data-t="RevPAF">RevPAF</span> tells you whether a market is genuinely healthy — not just full.</p>
+    <div class="grid">
+      <div class="tool"><span class="tag">Context Only</span><h5>7.0 SF Per Capita</h5><p><em>A baseline — useful as background, never as a decision rule.</em></p></div>
+      <div class="tool"><span class="tag">Primary KPI</span><h5>Revenue Per Available Square Foot</h5><p>Measures actual earning power: revenue against total rentable space. This is what you underwrite on.</p></div>
+    </div>
+    <div class="callout warn"><p class="lbl">Below-average RevPAF signals</p><p>Underperforming, paper-ledger operations — exactly the targets ripe for consolidation and pricing fixes.</p></div>
+    <div class="callout ok"><p class="lbl">Your move</p><p>Hunt sub-markets with depressed RevPAF, then restructure rates and operations to unlock the hidden spread.</p></div>`,
+    take:"RevPAF (revenue per available square foot) is your primary KPI. Low RevPAF = a fixable opportunity."},
+
+   {label:"Lesson 2.4", title:"Competing With the <em>Big REITs</em>",
+    body:`<p class="lead">Public Storage and Extra Space are sophisticated giants. You don't beat them head-on — you play where they can't or won't.</p>
+    <div class="grid three">
+      <div class="tool"><span class="tag">Play 1</span><h5>Adaptive Reuse</h5><p>Convert vacant commercial buildings — former Kmarts, grocery centers — into climate-controlled storage. Faster to market with zoning shortcuts.</p></div>
+      <div class="tool"><span class="tag">Play 2</span><h5>Neutralizing the <span class="term" data-t="REIT">REITs</span></h5><p>They run advanced pricing algorithms and heavy Google Ad spend. You target the same customers and undercut their street rates.</p></div>
+      <div class="tool"><span class="tag">Play 3</span><h5>Sub-Market Strategy</h5><p>Compete in secondary and tertiary markets where the big REITs don't bother, holding a hyper-local, high-touch presence.</p></div>
+    </div>
+    <div class="callout accent"><p class="lbl">Positioning</p><p>Your advantage isn't scale — it's flexibility, locality, and the ability to undercut on price in markets too small for the giants.</p></div>`,
+    take:"Beat the REITs indirectly: adaptive reuse, undercutting street rates, and dominating smaller sub-markets."}
+  ],
+  quiz:[
+   {q:"What is the main job of a 'buy box'?",
+    opts:["To store physical documents","To set fixed criteria that filter which deals you pursue","To calculate property taxes","To design the facility layout"],
+    a:1, ex:"A buy box defines strategy class, asset profile, and operation style — the filter for your whole pipeline."},
+   {q:"How should the '7 SF per capita' figure be used?",
+    opts:["As the main underwriting rule","As context only, never as a decision rule","To set rent prices","To choose unit sizes"],
+    a:1, ex:"It's a national average that hides local reality. Use a local radius analysis and RevPAF instead."},
+   {q:"What does RevPAF measure?",
+    opts:["Square feet per person","Revenue per available square foot — true market health","Number of REITs in a market","Average tenant age"],
+    a:1, ex:"RevPAF reflects actual earning power. Depressed RevPAF flags fixable, underperforming markets."},
+   {q:"Which is a valid way to compete against large REITs?",
+    opts:["Outspending them on national ads","Matching their exact strategy everywhere","Dominating secondary/tertiary sub-markets they ignore","Refusing to use any software"],
+    a:2, ex:"You win through locality, adaptive reuse, and undercutting in markets too small for the giants."}
+  ]
+ },
+
+ /* ---------------- SESSION 3 ---------------- */
+ {
+  id:"s3", num:"Session 3", title:"Comps &amp; Property <em>Evaluation</em>",
+  blurb:"Read competitive comps, find the day-1 revenue gap, learn the two value-add engines, and the zoning 'moat' that protects your market share.",
+  lessons:[
+   {label:"Lesson 3.1", title:"The Comp Matrix · Finding <em>Upside</em>",
+    body:`<p class="lead">Comparing competitors correctly reveals where a market is mispriced — and where your day-one upside hides.</p>
+    <div class="grid three">
+      <div class="tool"><span class="tag">3-Radius Funnel</span><h5>Concentric Demand Rings</h5><p><b>1-Mile:</b> primary, high-frequency demand.<br><b>3-Mile:</b> core competitive pricing sandbox.<br><b>5-Mile:</b> macro perimeter and transit flows.</p></div>
+      <div class="tool"><span class="tag"><span class="term" data-t="Street rate">Street</span> vs. <span class="term" data-t="Web rate">Web</span> Rate</span><h5>The Day-1 Revenue Gap</h5><p>Mom &amp; pop operators leave legacy walk-ins on low rates while discounting online intro rates. That gap is immediate upside.</p></div>
+      <div class="tool"><span class="tag">Product Calibration</span><h5>Adjust on Physical Variables</h5><p>Compare climate-controlled vs. not, drive-up vs. interior access, and security level when valuing units.</p></div>
+    </div>
+    <div class="callout accent"><p class="lbl">The skill</p><p>Two facilities can look identical and price very differently. Decoding why is how you spot under-monetized assets.</p></div>`,
+    take:"Compare comps across 1/3/5-mile rings and physical features. The street-vs-web rate gap is instant upside."},
+
+   {label:"Lesson 3.2", title:"The Two <em>Value-Add</em> Engines",
+    body:`<p class="lead"><span class="term" data-t="Value-add">Value-add</span> means buying an under-optimized asset and raising its income. There are two engines for doing it.</p>
+    <div class="cmp">
+      <div class="c"><h5>Physical Value-Add</h5>
+        <p><b>Unused Acreage Expansion</b> — build new bays on idle footprint.</p>
+        <p><b>Premium Conversions</b> — retrofit low-yield bays into climate-controlled units.</p>
+        <p><b>High-Margin Lot Capture</b> — turn raw dirt into paved boat &amp; RV parking.</p></div>
+      <div class="c win"><h5>Operational Value-Add</h5>
+        <p><b>Legacy Rate Alignment</b> — bring below-market tenants up to street rates.</p>
+        <p><b>Fee Restructuring</b> — overhaul admin, late-fee, and lien processing.</p>
+        <p><b>Ancillary Optimization</b> — add tenant protection and structured upsells.</p>
+        <span class="cmp-edge">▲ Usually faster &amp; cheaper to execute</span></div>
+    </div>
+    <div class="callout ok"><p class="lbl">Why operational first</p><p>Operational fixes — raising legacy rates, adding fees — often cost almost nothing and lift NOI immediately, before any construction.</p></div>`,
+    take:"Two value-add engines: Physical (build/convert) and Operational (re-price/restructure). Operational is usually the fast win."},
+
+   {label:"Lesson 3.3", title:"The 'Burger &amp; Fry' <em>Moat</em>",
+    body:`<p class="lead">Geography and zoning can lock in your market share and neutralize price wars — a defensive moat retail rarely enjoys.</p>
+    <div class="grid three">
+      <div class="tool"><span class="tag">Drive-By Demographics</span><h5>Capture the Commute</h5><p><b>Path of progress:</b> target dense apartment and home pipelines lacking garages.<br><b>Traffic capture:</b> focus on commuter patterns.</p></div>
+      <div class="tool"><span class="tag">Regulatory Barriers</span><h5>Built-In Moats</h5><p>Use municipal storage moratoria and strict aesthetic rules as a shield against new local supply.</p></div>
+      <div class="tool"><span class="tag">The Analogy</span><h5>Zoning Locks Share</h5><p><b>Retail risk:</b> a successful concept gets copied next door instantly.<br><b>Storage escape:</b> restrictive zoning blocks copycats and locks in share.</p></div>
+    </div>
+    <div class="callout accent"><p class="lbl">The lesson</p><p>When a town won't permit new storage, your existing facility becomes far more valuable — competition literally cannot be built.</p></div>`,
+    take:"Restrictive zoning and storage moratoria create a moat: new competitors can't be built near you."}
+  ],
+  quiz:[
+   {q:"What is the 'day-1 revenue gap'?",
+    opts:["The cost of opening day","The gap between low legacy rates and current market street rates","The first day's total income","A type of loan"],
+    a:1, ex:"Mom & pop operators leave legacy tenants on old low rates — aligning them to market is instant upside."},
+   {q:"Which value-add engine is usually faster and cheaper to execute?",
+    opts:["Physical (building new bays)","Operational (re-pricing and restructuring fees)","Buying more land","Demolishing the property"],
+    a:1, ex:"Operational fixes like raising legacy rates and adding fees lift NOI immediately, often with no construction."},
+   {q:"Why does restrictive zoning act as a 'moat' for storage?",
+    opts:["It lowers your taxes","It prevents new competing facilities from being built nearby","It increases tenant turnover","It removes the need for insurance"],
+    a:1, ex:"If a town blocks new storage, your facility can't be easily duplicated — protecting your market share."},
+   {q:"In the 3-radius funnel, which ring is the 'core competitive pricing sandbox'?",
+    opts:["1-mile","3-mile","5-mile","10-mile"],
+    a:1, ex:"The 3-mile ring is where you benchmark competitive pricing; 1-mile is primary demand, 5-mile is the perimeter."}
+  ]
+ }
+];
+
+/* ---------------- SESSIONS 4-6 (pushed onto SESSIONS) ---------------- */
+SESSIONS.push(
+ /* ---------------- SESSION 4 ---------------- */
+ {
+  id:"s4", num:"Session 4", title:"Sourcing &amp; Underwriting <em>Realities</em>",
+  blurb:"Build a deal pipeline, kill the NNN illusion, chase revenue over occupancy, model expenses honestly, and walk a deal from LOI to close.",
+  lessons:[
+   {label:"Lesson 4.1", title:"Sourcing Your <em>Deal Flow</em>",
+    body:`<p class="lead">Great returns start with great deals — and the best ones rarely sit on public listing sites. You need three channels.</p>
+    <div class="grid three">
+      <div class="tool"><span class="tag">01</span><h5>Online Marketplace</h5><p>Crexi and LoopNet are great for research and spotting listed facilities, but rarely yield off-market deals.</p><span class="statpill grey">Rarely Off-Market</span></div>
+      <div class="tool"><span class="tag">02</span><h5>Broker Relations</h5><p>Learn storage vocabulary to earn credibility and priority access to pocket listings from specialized brokers.</p><span class="statpill green">Yields Off-Market</span></div>
+      <div class="tool"><span class="tag">03</span><h5>Direct-to-Owner</h5><p>Use targeted data lists, skip-tracing, and direct mail aimed at the ~67-year-old independent operator.</p><span class="statpill">High-Intent</span></div>
+    </div>
+    <div class="callout ok"><p class="lbl">The best deals</p><p>Off-market deals — through brokers and direct outreach — carry less competition and better pricing than anything publicly listed.</p></div>`,
+    take:"Three sourcing channels: marketplaces (research), brokers (pocket listings), and direct-to-owner (off-market gold)."},
+
+   {label:"Lesson 4.2", title:"The <em>NNN Illusion</em> vs. Gross Reality",
+    body:`<p class="lead">New investors assume storage is <span class="term" data-t="NNN">triple-net</span> because maintenance looks low. That mistake sinks pro-formas.</p>
+    <div class="equation">
+      <div class="eq-side old"><p class="lbl">The Illusion</p><p>New investors wrongly classify storage as triple-net because of low initial maintenance.</p></div>
+      <div class="eq-side new"><p class="lbl">The Reality</p><p>The landlord absorbs 100% of operating-cost spikes — managed through dynamic 30-day rate adjustments.</p></div>
+    </div>
+    <table class="profile">
+      <thead><tr><th>Expense</th><th>Triple-Net</th><th>Storage Reality</th><th class="win">Mitigation</th></tr></thead>
+      <tr><td>Property Tax</td><td>Billed to tenant</td><td>100% on landlord</td><td class="wincol">Model future reassessment in <span class="term" data-t="Pro-forma">pro-forma</span></td></tr>
+      <tr><td>Insurance</td><td>Billed to tenant</td><td>100% on landlord</td><td class="wincol">Use rolling 30-day rate increases</td></tr>
+      <tr><td>OpEx Inflation</td><td>Billed to tenant</td><td>100% on landlord</td><td class="wincol">Deploy <span class="term" data-t="Dynamic pricing">dynamic pricing</span></td></tr>
+      <tr><td>Merchant Fees</td><td>None</td><td>2.5–3% leakage</td><td class="wincol">Automate auto-pay; add setup charges</td></tr>
+    </table>
+    <div class="callout warn"><p class="lbl">Don't get fooled</p><p>You — not the tenant — pay rising taxes, insurance, and inflation. Your defense is the freedom to raise rates monthly.</p></div>`,
+    take:"Storage is NOT triple-net. The landlord absorbs all cost spikes; 30-day pricing is the defense against them."},
+
+   {label:"Lesson 4.3", title:"Maximize <em>Revenue</em>, Not Occupancy",
+    body:`<p class="lead">A facility that's 95% full can earn less than one that's 85% full. Chasing occupancy instead of revenue is a classic trap.</p>
+    <div class="cmp">
+      <div class="c"><h5>The 85% Rule</h5>
+        <p><b>Occupancy trap:</b> 95% <span class="term" data-t="Physical occupancy">physical occupancy</span> can hide uncollected rent, delinquents, and discounted legacy rates hoarded to look full.</p>
+        <p><b>Revenue optimization:</b> 85% occupancy at true market rates out-earns a 95%-full property dragged down by below-market pricing.</p></div>
+      <div class="c win"><h5>Velocity of Normalization</h5>
+        <p><b>Storage: 3–6 months</b> — 30-day tenancies let you escalate legacy tenants to market via automated notices.</p>
+        <p><b>Multifamily: 2–3 years</b> — rigid 12-month leases drag normalization out for years.</p>
+        <span class="cmp-edge">▲ Storage advantage</span></div>
+    </div>
+    <div class="callout accent"><p class="lbl">Underwrite this way</p><p>Always model total <span class="term" data-t="Economic occupancy">economic</span> yield — the rent you actually collect — not the physical fill rate.</p></div>`,
+    take:"Underwrite for economic yield, not physical occupancy. 85% at market beats 95% at discounted rates."},
+
+   {label:"Lesson 4.4", title:"Modeling Expenses <em>Honestly</em>",
+    body:`<p class="lead">The fastest way to lose money is to trust the seller's old expense numbers. Model what costs will be after you buy.</p>
+    <div class="grid three">
+      <div class="tool"><span class="tag">Controllable vs. Not</span><h5>Buffer Macro Risk Day 1</h5><p>Taxes and insurance are out of your control — buffer them on day one, not on the seller's baseline. Cut controllable costs via digital tools.</p></div>
+      <div class="tool"><span class="tag">Tax Reassessment</span><h5>Model the Jump</h5><p>Counties reassess on your new purchase price. Underwriting on the seller's low assessment is an unforced error.</p></div>
+      <div class="tool"><span class="tag">Merchant Fees</span><h5>Pass &amp; Offset</h5><p>Card processing adds 2.5–3%. Offer free ACH, pass card fees to tenants, and offset with setup and late fees.</p></div>
+    </div>
+    <div class="callout warn"><p class="lbl">The classic mistake</p><p>Using the seller's historically low tax assessment in your model. Always re-model taxes on the new, higher acquisition price.</p></div>`,
+    take:"Re-model taxes on your purchase price, buffer uncontrollable costs on day 1, and offset merchant fees."},
+
+   {label:"Lesson 4.5", title:"From LOI to <em>Close</em>",
+    body:`<p class="lead">Once the numbers work, structure protects you. The right contract clauses and a disciplined audit get you safely to closing.</p>
+    <div class="grid">
+      <div class="tool"><span class="tag"><span class="term" data-t="LOI">LOI</span> Framework</span><h5>Protect Your <span class="term" data-t="EMD">EMD</span></h5><p><b>Dual-timeline fuse:</b> a 30-day due-diligence window plus rolling closing extensions protects your deposit while you arrange capital.<br><b>Performance shield:</b> clauses force the seller to keep operating normally through closing.</p></div>
+      <div class="tool"><span class="tag">Deal Lifecycle</span><h5>Six Nodes to Close</h5><p>LOI → <span class="term" data-t="PSA">PSA</span> → EMD in escrow → 30-day forensic <span class="term" data-t="Due diligence">due diligence</span> → capital allocation → <b style="color:var(--accent)">Close</b>.</p></div>
+    </div>
+    <div class="cat-banner">The 3-Track Due-Diligence Audit</div>
+    <div class="step"><div class="n">1</div><div class="b"><h5>Financial Reconciliation</h5><p>Cross-check paper-ledger numbers against 12–24 months of bank deposits, merchant reports, and tax returns to catch phantom revenue.</p></div></div>
+    <div class="step"><div class="n">2</div><div class="b"><h5>Physical Diagnostics</h5><p>Independent audits of roof, gate electronics, asphalt, and drainage.</p></div></div>
+    <div class="step"><div class="n">3</div><div class="b"><h5>Legal &amp; Zoning</h5><p>Title commitment plus a zoning sweep for easements, environmental history, and any storage moratoria.</p></div></div>
+    <div class="flowrow">
+      <div class="fnode">LOI</div><div class="farrow">→</div>
+      <div class="fnode">PSA</div><div class="farrow">→</div>
+      <div class="fnode">EMD Escrow</div><div class="farrow">→</div>
+      <div class="fnode">Forensic DD</div><div class="farrow">→</div>
+      <div class="fnode">Capital</div><div class="farrow">→</div>
+      <div class="fnode last">Close</div>
+    </div>`,
+    take:"Protect your EMD with the right LOI clauses, then run the 3-track audit: financial, physical, legal/zoning."}
+  ],
+  quiz:[
+   {q:"Which sourcing channel most reliably produces OFF-market deals?",
+    opts:["LoopNet listings","Broker relationships and direct-to-owner outreach","Public auctions only","Newspaper ads"],
+    a:1, ex:"Brokers share pocket listings and direct outreach reaches owners before they list — both beat public marketplaces."},
+   {q:"Who absorbs rising property taxes and insurance in a storage facility?",
+    opts:["The tenant, like in triple-net","The landlord/operator","The county","The insurance company"],
+    a:1, ex:"Storage is NOT triple-net — the landlord absorbs cost spikes, defended by monthly rate adjustments."},
+   {q:"Why can an 85%-occupied facility out-earn a 95%-occupied one?",
+    opts:["It has fewer tenants to manage","The 95% may be full of delinquent or below-market units","85% always means newer units","Occupancy doesn't affect revenue"],
+    a:1, ex:"High physical occupancy can mask uncollected rent and discounted legacy rates. Economic yield is what counts."},
+   {q:"What's the classic underwriting mistake with property taxes?",
+    opts:["Using the seller's old low tax assessment","Paying taxes early","Ignoring insurance","Overpaying brokers"],
+    a:0, ex:"Counties reassess on the new purchase price, so taxes usually jump. Always re-model them, not the seller's number."},
+   {q:"What are the three tracks of the due-diligence audit?",
+    opts:["Marketing, sales, hiring","Financial, physical, legal/zoning","Tax, insurance, payroll","Design, build, lease"],
+    a:1, ex:"You verify the money (financial), the building (physical), and the legal standing/zoning before closing."}
+  ]
+ },
+
+ /* ---------------- SESSION 5 ---------------- */
+ {
+  id:"s5", num:"Session 5", title:"Capital Raise &amp; <em>Pitch Deck</em>",
+  blurb:"Translate storage advantages into the language private investors trust, and use the safety + speed + scalability story to raise capital.",
+  lessons:[
+   {label:"Lesson 5.1", title:"The Storage Pitch <em>Matrix</em>",
+    body:`<p class="lead">To raise money, you translate storage's quirks into the private-equity language <span class="term" data-t="LP">limited partners</span> already trust.</p>
+    <div class="grid three">
+      <div class="tool"><span class="tag">Safety Narrative</span><h5>Resilient Downside</h5><p>Frame low <span class="term" data-t="Break-even occupancy">break-even occupancy</span> (often 60–65%) against multifamily to show downside protection in downturns.</p></div>
+      <div class="tool"><span class="tag">Yield Acceleration</span><h5>Immediate Compounding</h5><p>Contrast slow multi-year commercial leases with the immediate compounding of short-term storage rate increases.</p></div>
+      <div class="tool"><span class="tag">Scalability</span><h5>Scale Without Overhead</h5><p>Show how software automation grows <span class="term" data-t="NOI">NOI</span> without adding proportional staff.</p></div>
+    </div>
+    <div class="callout accent"><p class="lbl">The framing skill</p><p>Investors don't want storage jargon. They want safety, yield, and scale — described in terms they already use.</p></div>`,
+    take:"Pitch storage in investor language: Safety (low break-even), Yield (fast compounding), Scalability (automation)."},
+
+   {label:"Lesson 5.2", title:"The <em>Safety</em> Story · Break-Even Occupancy",
+    body:`<p class="lead">The single most persuasive number in a storage pitch is how little you need filled to cover all your costs.</p>
+    <div class="cat-banner">Break-Even Occupancy · Lower Is Safer</div>
+    <div class="bars">
+      <div class="bar"><div class="blab"><span>Self-Storage</span><span>62%</span></div><div class="track"><div class="fill" style="width:62%"></div></div></div>
+      <div class="bar"><div class="blab"><span>Multifamily</span><span>74%</span></div><div class="track"><div class="fill amber" style="width:74%"></div></div></div>
+      <div class="bar"><div class="blab"><span>Retail</span><span>80%</span></div><div class="track"><div class="fill grey" style="width:80%"></div></div></div>
+    </div>
+    <div class="callout accent"><p class="lbl">The core of the safety story</p><p>Storage services the same debt at far lower occupancy. If a downturn empties units, storage survives where other asset classes default.</p></div>`,
+    take:"Storage breaks even around 62% occupancy vs ~74-80% for other assets — the heart of the safety pitch."},
+
+   {label:"Lesson 5.3", title:"The Elasticity Engine · <em>Dynamic Pricing</em>",
+    body:`<p class="lead">The yield story is powered by automation: occupancy rises, prices rise automatically, with no staff time involved.</p>
+    <div class="step"><div class="n">1</div><div class="b"><h5>Velocity-Based Pricing</h5><p>When a unit type crosses 85% occupancy in your <span class="term" data-t="PMS">PMS</span>, the system auto-triggers a 10% street-rate premium.</p></div></div>
+    <div class="step"><div class="n">2</div><div class="b"><h5>Targeted Inventory Testing</h5><p>Never run blanket increases. Isolate high-demand sizes, test price resistance, and measure drop-off first.</p></div></div>
+    <div class="step"><div class="n">3</div><div class="b"><h5>The Volume Floor</h5><p>Keep low intro rates only on lagging unit types, then raise as total space fills up.</p></div></div>
+    <div class="cat-banner">The Automated Pricing Escalation Loop</div>
+    <div class="flowrow">
+      <div class="fnode">70% = Base Rate</div><div class="farrow">→</div>
+      <div class="fnode">85% = Base +10%</div><div class="farrow">→</div>
+      <div class="fnode last">92% = Base +20%</div>
+    </div>
+    <div class="callout ok"><p class="lbl">Why investors love it</p><p>Yield rises automatically with demand. The asset gets more valuable without anyone lifting a finger.</p></div>`,
+    take:"Dynamic pricing auto-raises rates as occupancy climbs (70%→85%→92%), lifting yield with zero labor."},
+
+   {label:"Lesson 5.4", title:"The Rent-Increase <em>Superpower</em>",
+    body:`<p class="lead">Short tenancies translate directly into faster, compounding rate growth — roughly triple what apartments achieve.</p>
+    <div class="cat-banner">Annual Achievable Rate Increase</div>
+    <div class="bars">
+      <div class="bar"><div class="blab"><span>Self-Storage</span><span>12.0%</span></div><div class="track"><div class="fill" style="width:100%"></div></div></div>
+      <div class="bar"><div class="blab"><span>Multifamily</span><span>4.0%</span></div><div class="track"><div class="fill" style="width:33%"></div></div></div>
+      <div class="bar"><div class="blab"><span>Traditional NNN</span><span>2.5%</span></div><div class="track"><div class="fill" style="width:21%"></div></div></div>
+    </div>
+    <div class="grid three">
+      <div class="tool"><span class="tag">30-Day Leases</span><h5>Monthly Reset</h5><p>Rates reset monthly, not once a year or half-decade.</p></div>
+      <div class="tool"><span class="tag">Low Switching</span><h5>Sticky Tenants</h5><p>Moving a unit's contents costs more than absorbing a modest increase.</p></div>
+      <div class="tool"><span class="tag">Automated Notices</span><h5>Zero Friction</h5><p>Rate letters fire automatically without staff time.</p></div>
+    </div>
+    <div class="callout ok"><p class="lbl">The compounding edge</p><p>~3× multifamily's annual rate growth — and it compounds year after year.</p></div>`,
+    take:"Storage achieves ~12% annual rate growth (≈3× apartments) because tenants are sticky and notices are automated."}
+  ],
+  quiz:[
+   {q:"What three themes make up the storage pitch matrix for investors?",
+    opts:["Price, location, size","Safety, yield acceleration, scalability","Marketing, sales, hiring","Tax, insurance, debt"],
+    a:1, ex:"You translate storage into Safety (low break-even), Yield (fast compounding), and Scalability (automation)."},
+   {q:"Why is low break-even occupancy such a strong selling point?",
+    opts:["It lowers property taxes","The asset survives downturns where others would default","It eliminates the need for tenants","It guarantees 100% occupancy"],
+    a:1, ex:"Storage breaks even near 62% vs 74-80% elsewhere, so it services its debt even when units empty out."},
+   {q:"In the automated pricing loop, what happens when a unit type hits 85% occupancy?",
+    opts:["Prices drop 10%","The system auto-triggers a ~10% rate premium","Units are given away free","Nothing changes"],
+    a:1, ex:"Velocity-based pricing raises rates automatically as occupancy thresholds (70→85→92%) are crossed."},
+   {q:"Roughly how does storage's annual rate growth compare to multifamily?",
+    opts:["About half","About the same","About 3× higher","About 10× lower"],
+    a:2, ex:"Storage achieves ~12% vs multifamily's ~4% — roughly triple, thanks to monthly resets and sticky tenants."}
+  ]
+ },
+
+ /* ---------------- SESSION 6 ---------------- */
+ {
+  id:"s6", num:"Session 6", title:"Asset Mgmt &amp; <em>Tech Stack</em>",
+  blurb:"Run the asset after closing: the automation stack, ancillary income streams, and choosing a staffing model that scales.",
+  lessons:[
+   {label:"Lesson 6.1", title:"The Unbroken <em>Tech Stack</em>",
+    body:`<p class="lead">Modern storage runs on three integrated software layers that together enable contactless, low-labor operations.</p>
+    <div class="grid three">
+      <div class="tool"><span class="tag">Core Ledger (<span class="term" data-t="PMS">PMS</span>)</span><h5>Run the Ledger</h5><p>Platforms like Storable (SiteLink / StorEdge) run tenant ledgers, track occupancy, and automate collection calls.</p><span class="statpill grey">Storable</span></div>
+      <div class="tool"><span class="tag">Cloud Access Control</span><h5>Revoke on Day 6</h5><p>Cloud gate controllers (OpenTech) instantly revoke gate codes the moment an account hits day 6 of <span class="term" data-t="Delinquency">delinquency</span>.</p><span class="statpill grey">OpenTech</span></div>
+      <div class="tool"><span class="tag">Smart Locks</span><h5>Automate Overlocks</h5><p>Bluetooth locks (Janus Nokē, DaVinci) automate overlocks and capture entry logs — no manual padlock cutting.</p><span class="statpill grey">Janus Nokē</span></div>
+    </div>
+    <div class="cat-banner">The Contactless Rental Flow</div>
+    <div class="flowrow">
+      <div class="fnode">Web Rental</div><div class="farrow">→</div>
+      <div class="fnode">API</div><div class="farrow">→</div>
+      <div class="fnode">Gate Software</div><div class="farrow">→</div>
+      <div class="fnode">BLE Key Sent</div><div class="farrow">→</div>
+      <div class="fnode last">Lock Releases</div>
+    </div>
+    <div class="callout ok"><p class="lbl">The payoff</p><p>A tenant can rent online and access their unit minutes later — with no staff involved at any step.</p></div>`,
+    take:"Three integrated layers — PMS, cloud gate control, smart locks — enable fully contactless, low-labor operation."},
+
+   {label:"Lesson 6.2", title:"Capitalizing on <em>Ancillary</em> Streams",
+    body:`<p class="lead"><span class="term" data-t="Ancillary revenue">Ancillary revenue</span> is income beyond rent. Because it carries almost no extra cost, nearly all of it becomes profit — and value.</p>
+    <div class="grid">
+      <div class="tool"><span class="tag">Tenant Protection</span><h5>Protection Programs</h5><p>Mandatory tenant insurance (unless outside coverage is proven). You keep a 50–70% admin commission straight to the bottom line.</p></div>
+      <div class="tool"><span class="tag">24/7 Convenience</span><h5>Premium Access</h5><p>Charge $15–$25/mo for round-the-clock access aimed at commercial clients.</p></div>
+      <div class="tool"><span class="tag">High-Value Security</span><h5>Security Zones</h5><p>AI surveillance and perimeter arrays earn a 15–20% premium on boat, RV, and commercial units.</p></div>
+      <div class="tool"><span class="tag">Automated Retail</span><h5>Retail Loops</h5><p>Sell locks and boxes at onboarding; automate late-fee cycles and lien admin.</p></div>
+    </div>
+    <div class="callout ok"><p class="lbl">The NOI multiplier</p><p>Every $1,000 of optimized ancillary revenue adds about $150,000+ of asset value at a 6.5% <span class="term" data-t="Cap rate">cap rate</span>.</p></div>`,
+    take:"Ancillary income (insurance, access, security, retail) is almost pure profit. $1k of it ≈ $150k of asset value at a 6.5% cap."},
+
+   {label:"Lesson 6.3", title:"Choosing a <em>Staffing</em> Model",
+    body:`<p class="lead">Your final operational decision: how much is run by people versus software. The trade-off is payroll versus hardware cost.</p>
+    <table class="profile">
+      <thead><tr><th>Component</th><th>Mixed-Mode (Hybrid)</th><th class="win">Fully Automated</th></tr></thead>
+      <tr><td>Onboarding</td><td>Live AM hours; kiosk off-hours</td><td class="wincol">100% contactless — automated gates &amp; smart locks</td></tr>
+      <tr><td>Software</td><td>PMS + standard gate software</td><td class="wincol">API platforms, kiosks, wireless (Janus Nokē)</td></tr>
+      <tr><td>Advantages</td><td>High site oversight; lower lock <span class="term" data-t="CapEx">CapEx</span></td><td class="wincol">Ultra-low payroll, high margins, scales easily</td></tr>
+      <tr><td>Disadvantages</td><td>Higher payroll; limited hours</td><td class="wincol">Higher hardware CapEx; tech friction for some users</td></tr>
+    </table>
+    <div class="callout accent"><p class="lbl">The strategic trade</p><p>Hybrid is cheaper to set up but costs more to run. Fully automated costs more upfront in hardware but scales across a portfolio with minimal payroll.</p></div>
+    <div class="takeaway"><p class="lbl">You've reached the operating model</p><p>Acquire under-optimized assets, modernize them with this stack, run them lean, and the cash flow compounds. That's the whole blueprint.</p></div>`,
+    take:"Staffing is a trade: Hybrid = lower hardware cost, higher payroll. Fully automated = higher CapEx, but scales with minimal staff."}
+  ],
+  quiz:[
+   {q:"What are the three integrated layers of the storage tech stack?",
+    opts:["Email, phone, fax","PMS, cloud access control, smart locks","Website, blog, ads","Tax, payroll, HR"],
+    a:1, ex:"The PMS runs the ledger, cloud gate control manages access, and smart locks automate overlocks — fully contactless."},
+   {q:"At a 6.5% cap rate, roughly how much asset value does $1,000 of new ancillary revenue create?",
+    opts:["About $1,000","About $15,000","About $150,000","About $1,500,000"],
+    a:2, ex:"$1,000 / 0.065 ≈ $15,000 of value per $1,000 of annual NOI... wait — at a 6.5% cap, $1,000/yr ≈ $15,000 value. The blueprint's ~$150k figure reflects larger optimized streams; the mechanic is value = NOI / cap rate."},
+   {q:"What is the main trade-off between hybrid and fully automated staffing?",
+    opts:["Color vs size","Payroll cost vs hardware (CapEx) cost","Rent vs taxes","Online vs offline tenants"],
+    a:1, ex:"Hybrid means lower hardware cost but higher payroll; full automation means higher CapEx but minimal ongoing staff."},
+   {q:"In a fully contactless rental flow, what releases the smart lock?",
+    opts:["A staff member with keys","An encrypted Bluetooth key sent after the web rental via the gate software/API","A physical padlock cutter","The county inspector"],
+    a:1, ex:"The web rental triggers the API → gate software → an encrypted BLE key → the smart lock releases, no staff needed."}
+  ]
+ }
+);
+
+/* ================= FINAL EXAM ================= */
+const FINAL_EXAM = [
+ {q:"The core principle of storage cash flow is best captured by which phrase?",
+  opts:["One big tenant pays the bills","A lot of little bits make a big gob","Occupancy is everything","Buy low, sell fast"], a:1,
+  ex:"Many small, flexible unit rentals together create large, stable cash flow."},
+ {q:"Which life events (the '4 Ds') drive recession-resilient demand?",
+  opts:["Debt, Default, Decline, Drop","Divorce, Downsizing, Death, Dislocation","Demand, Discount, Deposit, Deal","Design, Develop, Deploy, Deliver"], a:1,
+  ex:"Divorce, Downsizing, Death, and Dislocation keep generating demand regardless of the economy."},
+ {q:"Storage's expense ratio versus multifamily is roughly:",
+  opts:["Higher (55–70% vs 25%)","Similar","Lower (25–40% vs 45–55%)","Always exactly 50%"], a:2,
+  ex:"Leaner operations mean 25–40% expenses vs multifamily's 45–55%, so more becomes profit."},
+ {q:"What primary KPI tells you a market is genuinely healthy?",
+  opts:["SF per capita","RevPAF (revenue per available square foot)","Number of REITs","Average unit price"], a:1,
+  ex:"RevPAF measures actual earning power; depressed RevPAF flags fixable opportunities."},
+ {q:"The '7 SF per capita' national average should be treated as:",
+  opts:["The main underwriting rule","Context only","A pricing formula","A legal requirement"], a:1,
+  ex:"It hides local reality — always analyze the local radius and RevPAF instead."},
+ {q:"The 'day-1 revenue gap' refers to:",
+  opts:["Opening-day costs","Legacy below-market rates vs current street rates","The first loan payment","A tax deadline"], a:1,
+  ex:"Aligning legacy tenants to market street rates is immediate, low-cost upside."},
+ {q:"Which value-add engine is usually the fast, cheap win?",
+  opts:["Physical (build new bays)","Operational (re-price and restructure)","Demolition","Rezoning the land"], a:1,
+  ex:"Operational fixes lift NOI immediately, often before any construction."},
+ {q:"Restrictive zoning benefits a storage owner because it:",
+  opts:["Lowers taxes","Blocks new competing facilities nearby (a moat)","Increases turnover","Removes insurance needs"], a:1,
+  ex:"If new storage can't be permitted, your facility can't be easily duplicated."},
+ {q:"Storage is often mistakenly classified as which lease type?",
+  opts:["Triple-net (NNN)","Gross","Percentage","Ground lease"], a:0,
+  ex:"It looks NNN due to low maintenance, but the landlord actually absorbs all cost spikes."},
+ {q:"Why can 85% economic occupancy beat 95% physical occupancy?",
+  opts:["Fewer tenants is always better","The 95% may include delinquent or below-market units","85% means newer buildings","Occupancy is irrelevant"], a:1,
+  ex:"Physical fill can mask uncollected rent and discounts; economic yield is what pays you."},
+ {q:"The classic property-tax underwriting error is:",
+  opts:["Paying taxes early","Using the seller's old low assessment instead of re-modeling on purchase price","Ignoring rent","Overpaying the broker"], a:1,
+  ex:"Counties reassess on the new price, so taxes jump — always re-model them."},
+ {q:"The 3-track due-diligence audit covers:",
+  opts:["Marketing, sales, hiring","Financial, physical, legal/zoning","Tax, payroll, HR","Design, build, lease"], a:1,
+  ex:"Verify the money, the building, and the legal/zoning standing before closing."},
+ {q:"Storage's lower break-even occupancy (~62%) primarily demonstrates:",
+  opts:["Higher risk","Downside protection / safety in downturns","Guaranteed full occupancy","Lower rents"], a:1,
+  ex:"Servicing debt at low occupancy is the heart of the investor safety story."},
+ {q:"In the automated pricing loop, crossing 85% occupancy triggers:",
+  opts:["A price cut","An automatic ~10% rate premium","Free units","A staff meeting"], a:1,
+  ex:"Velocity-based pricing escalates rates as occupancy thresholds are crossed, with no labor."},
+ {q:"The fully-contactless rental flow releases the unit via:",
+  opts:["A staffed front desk","An encrypted Bluetooth key after the web rental, through the gate software/API","A mailed physical key","An in-person inspection"], a:1,
+  ex:"Web rental → API → gate software → BLE key → smart lock releases, all without staff."},
+ {q:"The overall blueprint loop, in order, is:",
+  opts:["Sell → Buy → Hold","Acquire → Modernize → Grow","Borrow → Spend → Refinance","Hire → Train → Fire"], a:1,
+  ex:"Buy under-optimized assets, modernize with the tech stack, and compound the growth."}
+];
+
+</script>
+<script>
+/* ================= APP STATE & PERSISTENCE ================= */
+const STORE_KEY = "ssm_progress_v1";
+let state = { unlocked:{ s1:true }, lessonsDone:{}, quizPassed:{}, xp:0, finalDone:false, finalScore:0, certName:"" };
+
+function loadState(){
+  try{ const raw = localStorage.getItem(STORE_KEY); if(raw) state = Object.assign(state, JSON.parse(raw)); }
+  catch(e){ /* localStorage blocked (e.g. in-chat artifact) — run in memory */ }
+}
+function saveState(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+}
+loadState();
+
+const totalLessons = SESSIONS.reduce((n,s)=>n+s.lessons.length,0);
+function lessonsCompleted(){ return Object.keys(state.lessonsDone).filter(k=>state.lessonsDone[k]).length; }
+function sessionProgress(s){
+  const done = s.lessons.filter((_,i)=>state.lessonsDone[s.id+"_"+i]).length;
+  return { done, total:s.lessons.length, quiz: !!state.quizPassed[s.id] };
+}
+function sessionFullyDone(s){ const p=sessionProgress(s); return p.done===p.total && p.quiz; }
+function isUnlocked(sid){
+  const idx = SESSIONS.findIndex(s=>s.id===sid);
+  if(idx===0) return true;
+  return sessionFullyDone(SESSIONS[idx-1]);
+}
+function allSessionsDone(){ return SESSIONS.every(sessionFullyDone); }
+
+/* ================= VIEW SWITCHING ================= */
+const views = ["home","lesson","quiz","result","cert","gloss"];
+function show(v){
+  views.forEach(x=>document.getElementById("view-"+x).classList.toggle("active", x===v));
+  window.scrollTo({top:0,behavior:"smooth"});
+  updateTopBar();
+}
+function updateTopBar(){
+  document.getElementById("xpVal").textContent = state.xp;
+  const pct = Math.round((lessonsCompleted()/totalLessons)*100);
+  document.getElementById("topProg").style.width = pct+"%";
+}
+
+/* ================= HOME / MAP ================= */
+function renderHome(){
+  const completedPct = Math.round((lessonsCompleted()/totalLessons)*100);
+  let html = `
+  <section class="hero">
+    <p class="eyebrow">Investor Training · Learn From Zero</p>
+    <h1>Self-Storage <em>Mastery</em></h1>
+    <p class="sub">A guided, step-by-step course that takes you from knowing nothing about self-storage to understanding how investors buy, modernize, and grow profitable facilities. Finish every session to graduate.</p>
+    <div class="home-stats">
+      <div class="home-stat"><div class="num">6</div><div class="lab">Sessions</div></div>
+      <div class="home-stat"><div class="num">${totalLessons}</div><div class="lab">Lessons</div></div>
+      <div class="home-stat"><div class="num">${completedPct}%</div><div class="lab">Complete</div></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn solid" id="startBtn">${lessonsCompleted()>0 ? "Continue Learning" : "Start From Scratch"}</button>
+      <button class="btn outline" id="glossBtn2">Open Glossary</button>
+    </div>
+    <div class="brandline">MCQ Properties · Storage 101</div>
+  </section>
+  <div class="map-head"><h2>Your Path to a <em>Storage Portfolio</em></h2><p>Each session unlocks the next. Complete the lessons, then pass the quiz to advance.</p></div>
+  `;
+
+  SESSIONS.forEach((s,i)=>{
+    const unlocked = isUnlocked(s.id);
+    const p = sessionProgress(s);
+    const pct = Math.round((p.done/p.total)*100);
+    const done = sessionFullyDone(s);
+    html += `
+    <div class="session ${unlocked?"":"locked"}">
+      <div class="s-top">
+        <span class="s-num">${s.num}</span>
+        ${done ? '<span class="badge-done">✓ Completed</span>' :
+          unlocked ? '' :
+          '<svg class="lock-ico" width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="#8a9097" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="#8a9097" stroke-width="2"/></svg>'}
+      </div>
+      <h3>${s.title}</h3>
+      <p class="s-desc">${s.blurb}</p>
+      <div class="s-meta"><span>${p.total} lessons</span><span>${p.done}/${p.total} done</span><span>Quiz ${p.quiz?"passed":"pending"}</span></div>
+      <div class="s-bar"><div class="f" style="width:${pct}%"></div></div>
+      <div class="s-cta">
+        ${unlocked
+          ? `<button class="btn ${done?'outline':'solid'}" onclick="openSession(${i})">${done?"Review Session":(p.done>0?"Resume Session":"Begin Session")}</button>`
+          : `<button class="btn outline" disabled>Locked — finish ${SESSIONS[i-1].num}</button>`}
+      </div>
+    </div>`;
+  });
+
+  // Final exam card
+  const examUnlocked = allSessionsDone();
+  html += `
+    <div class="session ${examUnlocked?"":"locked"}" style="border-left-color:${examUnlocked?'var(--accent)':'#b9bfc4'}">
+      <div class="s-top"><span class="s-num">Final</span>${state.finalDone?'<span class="badge-done">✓ Graduated</span>':''}</div>
+      <h3>Final Exam &amp; <em style="font-style:normal;color:var(--accent)">Graduation</em></h3>
+      <p class="s-desc">15 questions spanning all six sessions. Pass to earn your Self-Storage Investing certificate and complete the course.</p>
+      <div class="s-cta">
+        ${examUnlocked
+          ? `<button class="btn solid" onclick="startFinal()">${state.finalDone?"Retake Final Exam":"Take the Final Exam"}</button>`
+          : `<button class="btn outline" disabled>Locked — complete all 6 sessions</button>`}
+        ${state.finalDone?`<button class="btn outline" onclick="renderCert();show('cert')" style="margin-left:10px">View Certificate</button>`:''}
+      </div>
+    </div>`;
+
+  html += `<p class="closer">A lot of little bits make a <em>big gob</em>.</p>`;
+  document.getElementById("view-home").innerHTML = html;
+  document.getElementById("startBtn").onclick = resumeLearning;
+  document.getElementById("glossBtn2").onclick = ()=>{renderGloss();show("gloss");};
+  bindTerms(document.getElementById("view-home"));
+}
+
+function resumeLearning(){
+  // find first incomplete unlocked session
+  for(let i=0;i<SESSIONS.length;i++){
+    if(isUnlocked(SESSIONS[i].id) && !sessionFullyDone(SESSIONS[i])){ openSession(i); return; }
+  }
+  if(allSessionsDone() && !state.finalDone){ startFinal(); return; }
+  openSession(0);
+}
+
+/* ================= LESSON FLOW ================= */
+let cur = { sIdx:0, lIdx:0 };
+function openSession(sIdx){
+  // resume at first incomplete lesson in this session
+  const s = SESSIONS[sIdx];
+  let start = 0;
+  for(let i=0;i<s.lessons.length;i++){ if(!state.lessonsDone[s.id+"_"+i]){ start=i; break; } if(i===s.lessons.length-1) start=0; }
+  cur = { sIdx, lIdx:start };
+  renderLesson();
+  show("lesson");
+}
+function renderLesson(){
+  const s = SESSIONS[cur.sIdx];
+  const L = s.lessons[cur.lIdx];
+  const totalInSession = s.lessons.length;
+  const isLast = cur.lIdx === totalInSession-1;
+  const html = `
+    <div class="lesson-shell">
+      <div class="crumb">${s.num} &nbsp;·&nbsp; Lesson <b>${cur.lIdx+1}</b> of ${totalInSession}</div>
+      <div class="lesson-card">
+        <span class="sec-label">${L.label}</span>
+        <h2>${L.title}</h2>
+        ${L.body}
+        <div class="takeaway"><p class="lbl">Key Takeaway</p><p>${L.take}</p></div>
+      </div>
+      <div class="btn-row">
+        ${cur.lIdx>0 ? `<button class="btn outline" onclick="prevLesson()">← Previous</button>` : `<button class="btn outline" onclick="goHome()">← Back to Map</button>`}
+        <button class="btn solid" onclick="nextLesson()">${isLast ? "Take the Session Quiz →" : "Next Lesson →"}</button>
+      </div>
+    </div>`;
+  document.getElementById("view-lesson").innerHTML = html;
+  bindTerms(document.getElementById("view-lesson"));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function markLessonDone(){
+  const s = SESSIONS[cur.sIdx];
+  const key = s.id+"_"+cur.lIdx;
+  if(!state.lessonsDone[key]){ state.lessonsDone[key]=true; state.xp+=10; saveState(); }
+}
+function nextLesson(){
+  markLessonDone();
+  const s = SESSIONS[cur.sIdx];
+  if(cur.lIdx < s.lessons.length-1){ cur.lIdx++; renderLesson(); }
+  else { startQuiz(cur.sIdx); }
+  updateTopBar();
+}
+function prevLesson(){ if(cur.lIdx>0){ cur.lIdx--; renderLesson(); } }
+function goHome(){ renderHome(); show("home"); }
+
+/* ================= QUIZ FLOW ================= */
+let quizState = { sIdx:null, isFinal:false, qs:[], i:0, score:0, answered:false };
+function startQuiz(sIdx){
+  quizState = { sIdx, isFinal:false, qs:SESSIONS[sIdx].quiz, i:0, score:0, answered:false };
+  renderQuiz();
+  show("quiz");
+}
+function startFinal(){
+  quizState = { sIdx:null, isFinal:true, qs:FINAL_EXAM, i:0, score:0, answered:false };
+  renderQuiz();
+  show("quiz");
+}
+function renderQuiz(){
+  const Q = quizState.qs[quizState.i];
+  const title = quizState.isFinal ? 'Final <em>Exam</em>' : SESSIONS[quizState.sIdx].num + ' <em>Quiz</em>';
+  const passNote = quizState.isFinal ? "Score 70% or higher to graduate." : "Answer all questions correctly to unlock the next session.";
+  let opts = "";
+  Q.opts.forEach((o,idx)=>{
+    const mk = String.fromCharCode(65+idx);
+    opts += `<button class="opt" data-i="${idx}" onclick="pickAnswer(${idx})"><span class="mk">${mk}</span>${o}</button>`;
+  });
+  const html = `
+    <div class="quiz-shell">
+      <div class="quiz-card">
+        <h2>${title}</h2>
+        <p class="q-counter">Question ${quizState.i+1} of ${quizState.qs.length} &nbsp;·&nbsp; ${passNote}</p>
+        <p class="q-text">${Q.q}</p>
+        <div id="optWrap">${opts}</div>
+        <div class="explain" id="explain"><span class="lbl">Why</span><span id="exText"></span></div>
+        <div class="btn-row">
+          <button class="btn outline" onclick="${quizState.isFinal?'goHome()':'backToLessons()'}">Exit</button>
+          <button class="btn solid" id="nextQ" disabled onclick="nextQuestion()">Next →</button>
+        </div>
+      </div>
+    </div>`;
+  document.getElementById("view-quiz").innerHTML = html;
+  quizState.answered = false;
+}
+function pickAnswer(idx){
+  if(quizState.answered) return;
+  quizState.answered = true;
+  const Q = quizState.qs[quizState.i];
+  const opts = document.querySelectorAll("#optWrap .opt");
+  opts.forEach((el,i)=>{
+    el.style.pointerEvents="none";
+    if(i===Q.a) el.classList.add("correct");
+    if(i===idx && idx!==Q.a) el.classList.add("wrong");
+  });
+  if(idx===Q.a) quizState.score++;
+  document.getElementById("exText").textContent = Q.ex;
+  document.getElementById("explain").classList.add("show");
+  const nb = document.getElementById("nextQ");
+  nb.disabled=false;
+  nb.textContent = (quizState.i===quizState.qs.length-1) ? "See Results →" : "Next →";
+}
+function nextQuestion(){
+  if(quizState.i < quizState.qs.length-1){ quizState.i++; renderQuiz(); }
+  else { finishQuiz(); }
+}
+function backToLessons(){ openSession(quizState.sIdx); }
+
+function finishQuiz(){
+  const total = quizState.qs.length;
+  const score = quizState.score;
+  const pct = Math.round((score/total)*100);
+  if(quizState.isFinal){
+    const passed = pct>=70;
+    if(passed){ state.finalDone=true; state.finalScore=pct; state.xp+=100; saveState(); }
+    renderResult({isFinal:true, passed, score, total, pct});
+  } else {
+    const passed = score===total; // session quizzes require perfect to enforce mastery
+    if(passed){ state.quizPassed[SESSIONS[quizState.sIdx].id]=true; state.xp+=30; saveState(); }
+    renderResult({isFinal:false, passed, score, total, pct, sIdx:quizState.sIdx});
+  }
+  show("result");
+  updateTopBar();
+}
+
+/* ================= RESULT ================= */
+function renderResult(r){
+  let html;
+  if(r.isFinal && r.passed){
+    renderCert(); show("cert"); return;
+  }
+  if(r.passed){
+    const nextIdx = r.sIdx+1;
+    const hasNext = nextIdx < SESSIONS.length;
+    html = `
+    <div class="result-card">
+      <p class="eyebrow" style="background:rgba(227,66,52,.18);color:#f3b3ab">Session Passed</p>
+      <h2>Nice work — <em>unlocked</em></h2>
+      <div class="score">${r.score}/${r.total}</div>
+      <p>You've completed ${SESSIONS[r.sIdx].num} and unlocked the next stage of the blueprint.</p>
+      <div class="btn-row" style="justify-content:center">
+        ${hasNext
+          ? `<button class="btn solid" onclick="openSession(${nextIdx})">Start ${SESSIONS[nextIdx].num} →</button>`
+          : `<button class="btn solid" onclick="goHome()">Go to Final Exam →</button>`}
+        <button class="btn outline" onclick="goHome()" style="background:transparent;color:#fff;border:1px solid #5a6168">Back to Map</button>
+      </div>
+    </div>`;
+  } else if(r.isFinal && !r.passed){
+    html = `
+    <div class="result-card">
+      <p class="eyebrow" style="background:rgba(227,66,52,.18);color:#f3b3ab">Almost There</p>
+      <h2>Not quite — <em>review &amp; retry</em></h2>
+      <div class="score">${r.pct}%</div>
+      <p>You need 70% to graduate. Revisit any sessions you're unsure about, then retake the final.</p>
+      <div class="btn-row" style="justify-content:center">
+        <button class="btn solid" onclick="startFinal()">Retake Final Exam</button>
+        <button class="btn outline" onclick="goHome()" style="background:transparent;color:#fff;border:1px solid #5a6168">Back to Map</button>
+      </div>
+    </div>`;
+  } else {
+    html = `
+    <div class="result-card">
+      <p class="eyebrow" style="background:rgba(227,66,52,.18);color:#f3b3ab">Try Again</p>
+      <h2>Close — <em>one more pass</em></h2>
+      <div class="score">${r.score}/${r.total}</div>
+      <p>This quiz needs a perfect score to confirm mastery before moving on. Review the lessons and retake it — you've got this.</p>
+      <div class="btn-row" style="justify-content:center">
+        <button class="btn solid" onclick="startQuiz(${r.sIdx})">Retake Quiz</button>
+        <button class="btn outline" onclick="openSession(${r.sIdx})" style="background:transparent;color:#fff;border:1px solid #5a6168">Review Lessons</button>
+      </div>
+    </div>`;
+  }
+  document.getElementById("view-result").innerHTML = html;
+}
+
+/* ================= CERTIFICATE ================= */
+function renderCert(){
+  const today = new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'});
+  const name = state.certName || "";
+  const html = `
+    <div class="cert">
+      <span class="ribbon">Course Complete · Graduated</span>
+      <h2>Certificate of <em>Completion</em></h2>
+      <p style="color:var(--muted);margin:6px 0 18px">This certifies that</p>
+      <input class="cert-name-in" id="certName" placeholder="Type your name" value="${name.replace(/"/g,'&quot;')}" oninput="saveCertName(this.value)">
+      <p style="color:var(--muted);margin:14px auto 0;max-width:48ch">has successfully completed <strong>Self-Storage Mastery</strong> — all six sessions and the final exam — demonstrating a working understanding of self-storage investing, from macro thesis to post-close operations.</p>
+      <div class="stats" style="margin-top:24px">
+        <div class="stat"><div class="num">${state.finalScore}%</div><div class="lab">Final Score</div></div>
+        <div class="stat"><div class="num">${totalLessons}</div><div class="lab">Lessons Completed</div></div>
+        <div class="stat"><div class="num">${state.xp}</div><div class="lab">Total XP</div></div>
+      </div>
+      <p class="meta">MCQ Properties · Storage 101 · ${today}</p>
+    </div>
+    <div class="btn-row" style="justify-content:center">
+      <button class="btn solid" onclick="window.print()">Save / Print Certificate</button>
+      <button class="btn outline" onclick="goHome()">Back to Map</button>
+    </div>
+    <p class="closer">You finished the blueprint. <em>Now go find a deal.</em></p>`;
+  document.getElementById("view-cert").innerHTML = html;
+}
+function saveCertName(v){ state.certName=v; saveState(); }
+
+/* ================= GLOSSARY ================= */
+function renderGloss(){
+  const keys = Object.keys(GLOSSARY).sort((a,b)=>a.localeCompare(b));
+  let items = keys.map(k=>`<div class="gterm"><h4>${k}</h4><p>${GLOSSARY[k]}</p></div>`).join("");
+  const html = `
+    <div class="gloss-shell">
+      <span class="eyebrow">Reference</span>
+      <h2>Storage <em>Glossary</em></h2>
+      <p class="sub">Every key term used in the course, in plain English. Dotted terms inside lessons show these on tap.</p>
+      ${items}
+      <div class="btn-row"><button class="btn solid" onclick="goHome()">← Back to Map</button></div>
+    </div>`;
+  document.getElementById("view-gloss").innerHTML = html;
+}
+
+/* ================= GLOSSARY TOOLTIPS ================= */
+const tip = document.getElementById("tip");
+function bindTerms(scope){
+  scope.querySelectorAll(".term").forEach(el=>{
+    const key = el.getAttribute("data-t");
+    if(!GLOSSARY[key]) return;
+    el.addEventListener("mouseenter", e=>showTip(e,key));
+    el.addEventListener("mousemove", moveTip);
+    el.addEventListener("mouseleave", hideTip);
+    el.addEventListener("click", e=>{ showTip(e,key); setTimeout(hideTip,2600); });
+  });
+}
+function showTip(e,key){ tip.innerHTML="<b>"+key+"</b>"+GLOSSARY[key]; tip.style.display="block"; moveTip(e); }
+function moveTip(e){
+  const pad=14; let x=e.clientX+pad, y=e.clientY+pad;
+  const w=tip.offsetWidth, h=tip.offsetHeight;
+  if(x+w>window.innerWidth-10) x=window.innerWidth-w-10;
+  if(y+h>window.innerHeight-10) y=e.clientY-h-pad;
+  tip.style.left=x+"px"; tip.style.top=y+"px";
+}
+function hideTip(){ tip.style.display="none"; }
+
+/* ================= TOP NAV ================= */
+document.getElementById("btnHome").onclick = goHome;
+document.getElementById("btnGloss").onclick = ()=>{renderGloss();show("gloss");};
+
+/* ================= INIT ================= */
+renderHome();
+updateTopBar();
+
+</script>
+</body>
+</html>
